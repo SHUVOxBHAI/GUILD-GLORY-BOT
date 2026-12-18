@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: crimson-cheats-panel
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter              # free plan sleeps after 15 min and has no disk
+    region: singapore
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATA_DIR
+        value: /data
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    disk:
+      name: panel-data
+      mountPath: /data
+      sizeGB: 1
